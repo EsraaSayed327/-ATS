@@ -1,0 +1,174 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* الجسم كامل */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #e0f2fe;
+    position: relative;
+    overflow: hidden;
+}
+
+.background-squares {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+
+.square {
+    position: absolute;
+    background: #0ea5e9;
+    /* غامقة مع شفافية بسيطة */
+    border-radius: 4px;
+    opacity: 0.8;
+    transform: translate(0, 0);
+}
+
+.animate {
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(0, -30px) rotate(45deg);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+}
+
+.div1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px 50px;
+    position: relative;
+    background-color: #0ea5e9;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    /* هذا السطر الصحيح */
+}
+
+/*
+
+/* القائمة في منتصف الصفحة */
+.div1 ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    z-index: 1;
+    /* لضمان ظهور القائمة فوق أي عناصر */
+}
+
+/* روابط القائمة */
+.div1 ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* الصورة على أقصى اليمين */
+.div1 img {
+    position: absolute;
+    /* تثبيت الصورة على اليمين */
+    right: 50px;
+    /* مسافة من يمين الصفحة */
+    top: 50%;
+    /* توسيط عمودي */
+    transform: translateY(-50%);
+    /* تعديل لتكون الصورة في منتصف السطر */
+    width: 70px;
+    /* حجم صغير */
+    height: auto;
+}
+
+/* النص في منتصف الصفحة */
+.div2 {
+    text-align: center;
+    line-height: 50px;
+    margin: 50px;
+    color: black;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    /* يمكنك تعديل الحجم حسب الحاجة */
+    line-height: 1.6;
+}
+
+.h1 {
+
+    font-size: 60px;
+    /* حجم كبير جدًا */
+    font-weight: bold;
+    /* الخط غامق */
+    text-align: center;
+    /* في منتصف الصفحة */
+    color: black;
+    /* لون جذاب، ممكن تغيّريه */
+    margin: 20px 0;
+    /* مسافة فوق وتحت */
+    text-transform: uppercase;
+    /* يحوّل الحروف كلها للكابيتال لو تحبي */
+    letter-spacing: 2px;
+    /* مسافة بسيطة بين الحروف */
+}
+
+.h2 {
+    font-size: 26px;
+    /* حجم أكبر من الطبيعي لكن أصغر من h1 */
+    font-weight: bold;
+    /* الخط غامق */
+    text-align: center;
+    /* في منتصف الصفحة */
+    color: black;
+    /* لون الخط، ممكن تغيّريه */
+
+}
+
+
+
+/* المربعات الكبيرة أسفل الصفحة */
+.div3 {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    /* مسافة من أسفل الصفحة */
+}
+
+.div3 a {
+    width: 180px;
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    background-color: #0ea5e9;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 24px;
+    transition: 0.3s transform, 0.3s background-color;
+}
+
+.div3 a:hover {
+    background-color: #0ea5e9;
+    transform: scale(1.05);
+    /* تكبير الزر بشكل سلس */
+}

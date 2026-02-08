@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقديم على وظيفة</title>
+    <link href="صوره توظيف بلس.jpeg" type="image/png" rel="icon">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e0f2fe;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* الهيدر */
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            color: #0f172a;
+            margin: 0;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .header img {
+            position: absolute;
+            right: 0;
+            width: 80px;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* الحاوية */
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 1;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #0ea5e9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0284c7;
+        }
+
+        /* مربعات الخلفية */
+        .background-squares {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .square {
+            position: absolute;
+            background: #0ea5e9;
+            border-radius: 6px;
+            opacity: 0.7;
+            animation-name: float;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(0, -25px) rotate(45deg);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- الهيدر مع اللوجو -->
+    <div class="header">
+        <h1>التقديم على وظيفة</h1>
+        <img src="صوره توظيف بلس.jpeg" alt="Logo">
+    </div>
+
+    <!-- الحاوية -->
+    <div class="container">
+        <form id="applyForm">
+            <label>الاسم بالكامل</label>
+            <input type="text" required>
+
+            <label>البريد الإلكتروني</label>
+            <input type="email" required>
+
+            <label>رقم الهاتف</label>
+            <input type="tel" required>
+
+            <label>نبذة عنك</label>
+            <textarea placeholder="اكتب نبذة بسيطة عن خبراتك"></textarea>
+
+            <button type="submit">إرسال الطلب</button>
+        </form>
+    </div>
+
+    <!-- مربعات الخلفية -->
+    <div class="background-squares" id="background-squares"></div>
+
+    <script>
+        // منع التقديم إذا لم يكن user
+        const role = sessionStorage.getItem("role");
+        if (role !== "user") {
+            alert("غير مسموح بالدخول إلى هذه الصفحة");
+            location.href = "jobs.html";
+        }
+
+        document.getElementById("applyForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("تم إرسال طلبك بنجاح");
+            location.href = "jobs.html";
+        });
+
+        // إنشاء 50 مربع متحرك بعيد عن الحاوية
+        const backgroundDiv = document.getElementById("background-squares");
+        for (let i = 0; i < 50; i++) {
+            const sq = document.createElement("div");
+            sq.classList.add("square");
+            const size = Math.floor(Math.random() * 35) + 25;
+            sq.style.width = size + 'px';
+            sq.style.height = size + 'px';
+
+            // بعيد عن الحاوية العليا (الهيدر + container)
+            const topPos = Math.random() * 50 + 20; // من 20% إلى 70%
+            const leftPos = Math.random() * 100;
+            sq.style.top = topPos + '%';
+            sq.style.left = leftPos + '%';
+            sq.style.animationDuration = (Math.random() * 6 + 4) + 's';
+            backgroundDiv.appendChild(sq);
+        }
+    </script>
+</body>
+
+</html>

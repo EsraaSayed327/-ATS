@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="صوره توظيف بلس.jpeg" type="image/png" rel="icon">
+    <title>الوظائف المتاحة</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            background-color: #e0f2fe;
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* div للوجو */
+        .div1 {
+            position: relative;
+            width: 100%;
+            height: 0;
+        }
+
+        .div1 img {
+            position: absolute;
+            /* تثبيت الصورة على اليمين */
+            right: 50px;
+            /* مسافة من يمين الصفحة */
+            top: 50%;
+            /* توسيط عمودي */
+            transform: translateY(-50%);
+            /* تعديل لتكون الصورة في منتصف السطر */
+            width: 70px;
+            /* حجم صغير */
+            height: auto;
+
+
+        }
+
+        h1 {
+            text-align: center;
+            color: #0f172a;
+            font-size: 32px;
+            margin-bottom: 20px;
+            z-index: 1;
+            position: relative;
+        }
+
+        #welcome {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #0f172a;
+            z-index: 1;
+            position: relative;
+        }
+
+        #auth-buttons {
+            text-align: center;
+            margin-bottom: 30px;
+            z-index: 1;
+            position: relative;
+        }
+
+        #auth-buttons button {
+            margin: 0 10px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            background-color: #0ea5e9;
+            color: #fff;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        #auth-buttons button:hover {
+            background-color: #0284c7;
+        }
+
+        #jobs-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            width: 100%;
+            z-index: 1;
+            position: relative;
+        }
+
+        .job-card {
+            background: #fff;
+            width: 95%;
+            max-width: 700px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            position: relative;
+        }
+
+        .job-card h3 {
+            font-size: 26px;
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        .job-card p {
+            font-size: 18px;
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+
+        button.job-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .user-btn {
+            background-color: #0ea5e9;
+            color: white;
+        }
+
+        .hr-btn {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .visitor-btn {
+            background-color: #0ea5e9;
+            color: white;
+        }
+
+        button.job-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* الخلفية للمربعات */
+        .background-squares {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .square {
+            position: absolute;
+            background: #0ea5e9;
+            border-radius: 4px;
+            opacity: 0.8;
+            animation-name: float;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(0, -30px) rotate(45deg);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- اللوجو على اليمين -->
+    <div class="div1">
+        <img src="صوره توظيف بلس.jpeg" title="توظيف بلس" alt="Logo">
+    </div>
+
+    <h1>الوظائف المتاحة</h1>
+    <div id="welcome"></div>
+    <div id="auth-buttons"></div>
+    <div id="jobs-list"></div>
+
+    <!-- مربعات الخلفية -->
+    <div class="background-squares" id="background-squares"></div>
+
+    <script>
+        const role = sessionStorage.getItem("role"); // user | HR | null
+        const fullname = sessionStorage.getItem("fullname");
+
+        const welcomeDiv = document.getElementById("welcome");
+        const authButtonsDiv = document.getElementById("auth-buttons");
+        const jobsListDiv = document.getElementById("jobs-list");
+        const backgroundDiv = document.getElementById("background-squares");
+
+        const jobs = [
+            { title: "مبرمج ويب", details: "خبرة 2 سنوات – العمل عن بعد" },
+            { title: "مصمم جرافيك", details: "خبرة 3 سنوات – Photoshop و Illustrator" },
+            { title: "مدير مشروع", details: "خبرة 5 سنوات – إدارة فرق" },
+            { title: "مهندس برمجيات", details: "Java و Python" },
+            { title: "محلل بيانات", details: "Excel و SQL" },
+            { title: "كاتب محتوى", details: "لغة عربية وإنجليزية" }
+        ];
+
+        // الترحيب حسب الدور
+        if (!role) {
+            welcomeDiv.innerHTML = "<h2>مرحبًا بك 👋، يرجى تسجيل الدخول أو إنشاء حساب</h2>";
+            authButtonsDiv.innerHTML = `
+        <button onclick="location.href='index3.html'">تسجيل الدخول</button>
+        <button onclick="location.href='index2.html'">إنشاء حساب</button>
+    `;
+        } else {
+            welcomeDiv.innerHTML = `<h2>مرحبًا ${fullname} (${role})</h2>`;
+        }
+
+        // عرض الوظائف
+        jobs.forEach(job => {
+            const jobDiv = document.createElement("div");
+            jobDiv.classList.add("job-card");
+            jobDiv.innerHTML = `<h3>${job.title}</h3><p>${job.details}</p>`;
+
+            const btn = document.createElement("button");
+            btn.classList.add("job-btn");
+
+            if (!role) {
+                btn.textContent = "قدّم الآن";
+                btn.classList.add("visitor-btn");
+                btn.onclick = () => location.href = "index3.html";
+            } else if (role === "user") {
+                btn.textContent = "قدّم الآن";
+                btn.classList.add("user-btn");
+                btn.onclick = () => location.href = "apply.html";
+            } else if (role === "HR") {
+                btn.textContent = "إدارة الوظيفة";
+                btn.classList.add("hr-btn");
+                btn.onclick = () => location.href = "manage-job.html";
+            }
+
+            jobDiv.appendChild(btn);
+            jobsListDiv.appendChild(jobDiv);
+        });
+
+        // إنشاء 50 مربع بعيد عن النصوص
+        for (let i = 0; i < 50; i++) {
+            const sq = document.createElement("div");
+            sq.classList.add("square");
+            const size = Math.floor(Math.random() * 40) + 30; // 30-70px
+            sq.style.width = `${size}px`;
+            sq.style.height = `${size}px`;
+
+            // توزيع المربعات بعيد عن مركز النصوص
+            const zone = Math.floor(Math.random() * 4);
+            if (zone === 0) { sq.style.top = `${Math.random() * 10}%`; sq.style.left = `${Math.random() * 100}%`; } // أعلى
+            if (zone === 1) { sq.style.top = `${Math.random() * 10 + 85}%`; sq.style.left = `${Math.random() * 100}%`; } // أسفل
+            if (zone === 2) { sq.style.top = `${Math.random() * 100}%`; sq.style.left = `${Math.random() * 20}%`; } // يسار
+            if (zone === 3) { sq.style.top = `${Math.random() * 100}%`; sq.style.left = `${Math.random() * 20 + 80}%`; } // يمين
+
+            sq.style.animationDuration = `${Math.random() * 5 + 5}s`; // 5-10s
+            backgroundDiv.appendChild(sq);
+        }
+    </script>
+</body>
+
+</html>

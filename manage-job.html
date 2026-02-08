@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة الإدارة المتكاملة</title>
+    <link href="صوره توظيف بلس.jpeg" type="image/png" rel="icon">
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #e0f2fe;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* الهيدر */
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            color: #0f172a;
+            margin: 0;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .header img {
+            position: absolute;
+            right: 0;
+            width: 80px;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* تبويبات الإدارة */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #0ea5e9;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background-color: #0284c7;
+        }
+
+        /* محتوى التبويب */
+        .tab-content {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            display: none;
+            position: relative;
+            z-index: 1;
+            /* اجعل المحتوى فوق الخلفية العادية */
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* لوحة المؤشرات */
+        .dashboard-cards {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            flex: 1 1 200px;
+            background: #f0f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 5px solid #0ea5e9;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            margin: 0 0 5px;
+            font-size: 28px;
+            color: #0369a1;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 16px;
+            color: #0f172a;
+        }
+
+        /* إدارة الوظائف والمستخدمين */
+        label {
+            font-weight: 600;
+            margin-top: 12px;
+            display: block;
+            color: #0f172a;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        button.action-btn {
+            margin-top: 12px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            background-color: #0ea5e9;
+            color: white;
+            transition: 0.3s;
+        }
+
+        button.action-btn:hover {
+            background-color: #0284c7;
+        }
+
+        button.delete {
+            background-color: #ef4444;
+        }
+
+        /* قائمة الوظائف والمستخدمين */
+        .item {
+            background: #f0f9ff;
+            padding: 15px 12px;
+            margin-top: 12px;
+            border-radius: 10px;
+            border-left: 5px solid #0ea5e9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .item-info {
+            max-width: 70%;
+        }
+
+        .item-info h3 {
+            margin: 0 0 6px;
+            color: #0369a1;
+        }
+
+        .item-info p {
+            margin: 0;
+            font-size: 16px;
+            color: #0f172a;
+        }
+
+        /* مربعات الخلفية فوق كل شيء */
+        .background-squares {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            /* فوق كل المحتوى */
+            pointer-events: none;
+            /* لا تمنع النقر */
+        }
+
+        .square {
+            position: absolute;
+            background: #0ea5e9;
+            border-radius: 6px;
+            opacity: 0.7;
+            animation-name: float;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(0, -25px) rotate(45deg);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>لوحة الإدارة التوظيف</h1>
+        <img src="صوره توظيف بلس.jpeg" alt="Logo">
+    </div>
+
+
+
+
+    <!-- تبويبات -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('dashboard')">لوحة المؤشرات</button>
+        <button class="tab-btn" onclick="openTab('jobs')">إدارة الوظائف</button>
+        <button class="tab-btn" onclick="openTab('users')">إدارة المستخدمين</button>
+        <button class="tab-btn" onclick="openTab('settings')">الإعدادات</button>
+    </div>
+
+    <!-- محتوى التبويبات -->
+
+    <!-- لوحة المؤشرات -->
+    <div id="dashboard" class="tab-content active">
+        <div class="dashboard-cards">
+            <div class="card">
+                <h2 id="totalUsers">0</h2>
+                <p>المستخدمين</p>
+            </div>
+            <div class="card">
+                <h2 id="totalJobs">0</h2>
+                <p>الوظائف</p>
+            </div>
+            <div class="card">
+                <h2 id="totalApplications">0</h2>
+                <p>الطلبات</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- إدارة الوظائف -->
+    <div id="jobs" class="tab-content">
+        <label>اسم الوظيفة</label>
+        <input type="text" id="jobTitle" placeholder="مثال: مطور ويب">
+
+        <label>تفاصيل الوظيفة</label>
+        <textarea id="jobDetails" placeholder="اكتب تفاصيل الوظيفة"></textarea>
+
+        <button class="action-btn" onclick="addJob()">➕ إضافة وظيفة</button>
+
+        <div id="jobsList"></div>
+    </div>
+
+    <!-- إدارة المستخدمين -->
+    <div id="users" class="tab-content">
+        <label>قائمة المستخدمين</label>
+        <div id="usersList"></div>
+    </div>
+
+    <!-- الإعدادات -->
+    <div id="settings" class="tab-content">
+        <label>اسم الموقع</label>
+        <input type="text" id="siteName" placeholder="اسم الموقع">
+
+        <label>شعار الموقع</label>
+        <input type="text" id="siteLogo" placeholder="رابط صورة الشعار">
+
+        <button class="action-btn" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+    </div>
+
+    <!-- مربعات الخلفية -->
+    <div class="background-squares" id="background-squares"></div>
+
+    <script>
+        // تبويبات
+        function openTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // بيانات وهمية للمستخدمين
+        let users = JSON.parse(localStorage.getItem("users")) || [
+            { name: "أحمد علي", email: "ahmed@example.com", role: "user", status: "active" },
+            { name: "سارة محمد", email: "sara@example.com", role: "HR", status: "active" }
+        ];
+
+        function displayUsers() {
+            const list = document.getElementById("usersList");
+            list.innerHTML = "";
+            users.forEach((u, idx) => {
+                const div = document.createElement("div");
+                div.className = "item";
+                div.innerHTML = `
+                    <div class="item-info">
+                        <h3>${u.name} (${u.role})</h3>
+                        <p>${u.email} - ${u.status}</p>
+                    </div>
+                    <div>
+                        <button class="action-btn" onclick="toggleStatus(${idx})">${u.status === 'active' ? '🚫 حظر' : '✅ تفعيل'}</button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function toggleStatus(idx) {
+            users[idx].status = users[idx].status === 'active' ? 'blocked' : 'active';
+            localStorage.setItem("users", JSON.stringify(users));
+            displayUsers();
+        }
+
+        // إدارة الوظائف
+        let jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+
+        function displayJobs() {
+            const list = document.getElementById("jobsList");
+            list.innerHTML = "";
+            jobs.forEach((job, idx) => {
+                const div = document.createElement("div");
+                div.className = "item";
+                div.innerHTML = `
+                    <div class="item-info">
+                        <h3>${job.title}</h3>
+                        <p>${job.details}</p>
+                    </div>
+                    <button class="action-btn delete" onclick="deleteJob(${idx})">🗑 حذف</button>
+                `;
+                list.appendChild(div);
+            });
+            updateDashboard();
+            localStorage.setItem("jobs", JSON.stringify(jobs));
+        }
+
+        function addJob() {
+            const title = document.getElementById("jobTitle").value.trim();
+            const details = document.getElementById("jobDetails").value.trim();
+            if (!title || !details) { alert("أدخل كل البيانات"); return; }
+            jobs.push({ title, details });
+            displayJobs();
+            document.getElementById("jobTitle").value = "";
+            document.getElementById("jobDetails").value = "";
+        }
+
+        function deleteJob(idx) {
+            if (confirm("هل أنت متأكد من حذف الوظيفة؟")) {
+                jobs.splice(idx, 1);
+                displayJobs();
+            }
+        }
+
+        // الإعدادات
+        function saveSettings() {
+            const name = document.getElementById("siteName").value;
+            const logo = document.getElementById("siteLogo").value;
+            localStorage.setItem("siteName", name);
+            localStorage.setItem("siteLogo", logo);
+            alert("تم حفظ الإعدادات!");
+        }
+
+        // تحديث لوحة المؤشرات
+        function updateDashboard() {
+            document.getElementById("totalUsers").textContent = users.length;
+            document.getElementById("totalJobs").textContent = jobs.length;
+            document.getElementById("totalApplications").textContent = 0; // يمكن تعديلها لاحقًا
+        }
+
+        displayJobs();
+        displayUsers();
+        updateDashboard();
+
+        // مربعات الخلفية فوق كل شيء
+        const backgroundDiv = document.getElementById("background-squares");
+        for (let i = 0; i < 50; i++) {
+            const sq = document.createElement("div");
+            sq.classList.add("square");
+            const size = Math.floor(Math.random() * 35) + 25;
+            sq.style.width = size + 'px';
+            sq.style.height = size + 'px';
+            sq.style.top = (Math.random() * 75 + 20) + '%';
+            sq.style.left = (Math.random() * 100) + '%';
+            sq.style.animationDuration = (Math.random() * 6 + 4) + 's';
+            backgroundDiv.appendChild(sq);
+        }
+    </script>
+</body>
+
+</html>

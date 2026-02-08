@@ -1,0 +1,149 @@
+body {
+    font-family: Tahoma, Arial, Verdana, sans-serif;
+    /* خط عربي موجود أصلاً */
+    font-weight: bold;
+    margin: 0;
+    padding: 0;
+    background-color: #e0f2fe;
+    line-height: 1.7;
+    /* زيادة المسافة بين الأسطر */
+    color: black;
+    direction: rtl;
+    /* الكتابة من اليمين لليسار */
+    text-align: right;
+    /* النص على اليمين */
+}
+
+/* ====== Header ====== */
+header {
+
+
+    color: black;
+    padding: 20px;
+    display: flex;
+    /* يخلي الصورة والعنوان في نفس الصف */
+    align-items: center;
+    /* يخليهم في نفس المستوى */
+    justify-content: center;
+    /* العنوان يفضل في النص */
+    position: relative;
+    /* علشان نثبت مكان الصورة لو حبينا */
+    background-color: #0ea5e9;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* اللوجو */
+header img {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 60px;
+}
+
+
+/* ====== Header ====== */
+/*
+header {
+    background-color: #757e7a50;
+    color: black;
+    text-align: center;
+    padding: 40px 20px;
+}
+    */
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: bold;
+    /* يجعل العنوان بارز */
+}
+
+header p {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+/* ====== Sections ====== */
+section {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* ====== خطوات الاستخدام ====== */
+section h2 {
+    font-size: 28px;
+    color: black;
+    margin-bottom: 15px;
+    text-align: right;
+    /* نص العناوين على اليمين */
+}
+
+ol,
+ul {
+    padding-right: 20px;
+    /* مسافة من اليمين */
+    list-style-position: inside;
+}
+
+ol li,
+ul li {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+/* ====== إبراز العناوين داخل القوائم ====== */
+strong {
+    color: #0ea5e9;
+}
+
+/* ====== Footer ====== */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 14px;
+    background-color: #0ea5e9;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* الخلفية المتحركة */
+.background-squares {
+    position: fixed;
+    /* مثبتة في كل الصفحة */
+    inset: 0;
+    /* كامل الشاشة */
+    z-index: -1;
+    /* خلف كل العناصر */
+    overflow: hidden;
+    /* تمنع أي مربع يخرج عن الشاشة */
+}
+
+.square {
+    position: absolute;
+    background: #0ea5e9;
+    /* لون خفيف وشفاف */
+    border-radius: 4px;
+    opacity: 0.6;
+    transform: translate(0, 0);
+    pointer-events: none;
+    /* تمنع التفاعل مع المربعات */
+}
+
+.animate {
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate(0, -30px) rotate(45deg);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+}

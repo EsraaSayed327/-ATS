@@ -1,0 +1,116 @@
+.img {
+    position: absolute;
+
+    top: 10px;
+    /* مسافة من يمين الصفحة */
+    right: 50px;
+    /* على جانب الصفحة (اليمين) */
+    width: 50px;
+    /* حجم الصورة */
+    height: auto;
+    /* يحافظ على نسبة العرض/الارتفاع */
+    z-index: 20;
+}
+
+
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    /* ترتيب العمود */
+    justify-content: center;
+    align-items: center;
+    background-color: #e0f2fe;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    font-size: 48px;
+    /* حجم كبير لكلمة إنشاء حساب */
+    margin-bottom: 30px;
+}
+
+.form {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 350px;
+    text-align: center;
+}
+
+.form input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 18px;
+}
+
+form input:focus {
+    outline: none;
+    border: 2px solid #0ea5e9;
+    box-shadow: 0 0 5px #0ea5e9;
+}
+
+.form button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background-color: #0ea5e9;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+
+.form button:hover {
+    background-color: #0ea5e9;
+    transform: scale(1.09);
+}
+
+.background-squares {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    /* خلف كل شيء */
+    pointer-events: none;
+    /* علشان المربعات لا تمنع الضغط على الفورم */
+}
+
+.square {
+    position: absolute;
+    background: #0ea5e9;
+    border-radius: 4px;
+    opacity: 0.8;
+    transform: translate(0, 0);
+}
+
+.animate {
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    25% {
+        transform: translate(10px, -15px) rotate(20deg);
+    }
+
+    50% {
+        transform: translate(0, -30px) rotate(45deg);
+    }
+
+    75% {
+        transform: translate(-10px, -15px) rotate(20deg);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+}

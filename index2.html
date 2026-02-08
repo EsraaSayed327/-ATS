@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Language" content="ar">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>انشاء حساب علي ATS</title>
+    <link href="صوره توظيف بلس.jpeg" type="image/png" rel="icon">
+    <link rel="apple-touch-icon" href="موقع.png">
+    <link rel="stylesheet" href="index2.css">
+</head>
+
+<body>
+    <div class="background-squares"></div>
+
+    <div class="img">
+        <img src="صوره توظيف بلس.jpeg" title="توظيف بلس" width="70" alt="img">
+    </div>
+
+    <h1>انشاء حساب</h1>
+
+    <div class="form">
+        <form>
+            <input required id="fullname" type="text" placeholder="ادخل الاسم بالكامل">
+            <input required id="email" type="email" placeholder="ادخل الايميل">
+            <input required id="password" type="password" placeholder="كلمة المرور">
+            <input required id="confirmPassword" type="password" placeholder="تأكيد كلمة المرور">
+
+            <!-- إضافة اختيار الدور -->
+            <label for="role">اختر الدور:</label>
+            <select id="role">
+                <option value="user">مستخدم</option>
+                <option value="HR">HR</option>
+            </select>
+
+            <button type="button" onclick="signup()">انشاء حساب</button>
+        </form>
+    </div>
+
+    <script src="main2.js"></script>
+</body>
+
+</html>
